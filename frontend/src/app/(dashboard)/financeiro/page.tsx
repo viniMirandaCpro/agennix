@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { useSession } from "@/components/dashboard/session";
 import Modal from "@/components/ui/Modal";
 import { api, errorMessage } from "@/lib/api";
-import { brl, formatPeriod, growth, periodOf, shift, todayIn, type Period } from "@/lib/dates";
+import { brl, comparisonPeriod, formatPeriod, growth, parseBrl, periodOf, shift, todayIn, type Period } from "@/lib/dates";
 import type { Expense, ExpenseCategory, FinanceLine, FinanceSummary } from "@/lib/types";
 
 const PERIODS: { value: Period; label: string }[] = [
@@ -97,8 +97,10 @@ export default function FinanceiroPage() {
   const [form, setForm] = useState<Form | null>(null);
   const [saving, setSaving] = useState(false);
 
-  const query = new URLSearchParams(periodOf(view, anchor)).toString();
-  const previousQuery = new URLSearchParams(periodOf(view, shift(view, anchor, -1))).toString();
+  const period = periodOf(view, anchor);
+  const ongoing = view !== "dia" && period.start <= today && today <= period.end;
+  const query = new URLSearchParams(period).toString();
+  const previousQuery = new URLSearchParams(comparisonPeriod(view, anchor, today)).toString();
   const reload = () => setVersion((v) => v + 1);
 
   useEffect(() => {
@@ -123,7 +125,7 @@ export default function FinanceiroPage() {
     setSaving(true);
     setError("");
     try {
-      await api("/expenses", { method: "POST", body: { ...form, amount: form.amount.replace(",", ".") } });
+      await api("/expenses", { method: "POST", body: { ...form, amount: parseBrl(form.amount) } });
       setForm(null);
       reload();
     } catch (err) {
@@ -177,7 +179,7 @@ export default function FinanceiroPage() {
             <Card label="Custos" value={brl(shown.current.expenses)} />
             <Card label="Resultado" value={brl(shown.current.result)} negative={Number(shown.current.result) < 0} />
             <Card label="Crescimento" value={percent(growth(shown.current.revenue, shown.previous.revenue))}
-              hint="vs período anterior" />
+              hint={ongoing ? "vs mesmo trecho do período anterior" : "vs período anterior"} />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">

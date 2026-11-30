@@ -66,3 +66,21 @@ export function growth(current: string | number, previous: string | number): num
   const prev = Number(previous);
   return prev === 0 ? null : (Number(current) - prev) / prev;
 }
+
+// Periodo em andamento compara com o mesmo trecho do anterior (5 dias de nov x 5 de out),
+// senao o mes corrente sempre pareceria em queda.
+// ponytail: no "ano" conta dias corridos, entao em ano bissexto o trecho anterior erra por 1 dia.
+export function comparisonPeriod(view: Period, anchor: string, today: string): { start: string; end: string } {
+  const current = periodOf(view, anchor);
+  const previous = periodOf(view, shift(view, anchor, -1));
+  if (today < current.start || today > current.end) return previous;
+  const elapsed = Math.round((toDate(today).getTime() - toDate(current.start).getTime()) / 86_400_000);
+  const end = addDays(previous.start, elapsed);
+  return { start: previous.start, end: end < previous.end ? end : previous.end };
+}
+
+// Valor digitado em pt-BR: "1.500" e "1.500,00" viram "1500" e "1500.00"; "150.50" fica como esta.
+export function parseBrl(input: string): string {
+  const v = input.trim();
+  return v.includes(",") || /^\d{1,3}(\.\d{3})+$/.test(v) ? v.replace(/\./g, "").replace(",", ".") : v;
+}

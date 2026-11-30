@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import Modal from "@/components/ui/Modal";
 import { api, errorMessage } from "@/lib/api";
-import { brl } from "@/lib/dates";
+import { brl, parseBrl } from "@/lib/dates";
 import type { Service } from "@/lib/types";
 
 type Form = { id?: number; name: string; duration_minutes: string; price: string; active: boolean };
@@ -27,7 +27,7 @@ export default function ServicosPage() {
     if (!form) return;
     setSaving(true);
     setError("");
-    const body = { ...form, duration_minutes: Number(form.duration_minutes), price: form.price.replace(",", ".") };
+    const body = { ...form, duration_minutes: Number(form.duration_minutes), price: parseBrl(form.price) };
     try {
       if (form.id) await api(`/services/${form.id}`, { method: "PUT", body });
       else await api("/services", { method: "POST", body });
