@@ -2,6 +2,7 @@
 from app.resources.appointments import AppointmentItem, AppointmentList
 from app.resources.auth import Login, Logout, Me
 from app.resources.clients import ClientList
+from app.resources.finance import ExpenseItem, ExpenseList
 from app.resources.professionals import ProfessionalItem, ProfessionalList
 from app.resources.public_booking import PublicAvailability, PublicBooking, PublicInfo
 from app.resources.services import ServiceItem, ServiceList
@@ -21,6 +22,8 @@ def register_resources(api):
     api.add_resource(UserItem, "/users/<int:user_id>")
     api.add_resource(AppointmentList, "/appointments")
     api.add_resource(AppointmentItem, "/appointments/<int:appointment_id>")
+    api.add_resource(ExpenseList, "/expenses")
+    api.add_resource(ExpenseItem, "/expenses/<int:expense_id>")
     api.add_resource(PublicInfo, "/public/<string:slug>")
     api.add_resource(PublicAvailability, "/public/<string:slug>/availability")
     api.add_resource(PublicBooking, "/public/<string:slug>/appointments")

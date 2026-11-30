@@ -213,7 +213,6 @@ erDiagram
         varchar description
         numeric amount
         date incurred_on
-        boolean recurring
     }
     PACKAGES {
         bigint id PK
@@ -466,7 +465,9 @@ origem por pagamento.
 | `description` | varchar(255) | não | Descrição do lançamento |
 | `amount` | numeric(10,2) | não | Valor. `CHECK > 0` |
 | `incurred_on` | date | não | Data de competência |
-| `recurring` | boolean | não | Despesa fixa mensal |
+
+Sem coluna `recurring`: uma marcação de "despesa fixa" que não muda nenhum
+cálculo só confundiria. A despesa fixa é lançada a cada mês.
 
 ### 3.12 `packages` — catálogo de pacotes do estabelecimento
 
@@ -860,3 +861,4 @@ não omitido.
 | Data | Alteração |
 |---|---|
 | 2026-10-06 | Versão inicial: 19 tabelas, estratégia multitenant por coluna, rastreabilidade das 12 histórias |
+| 2026-11-30 | `expenses` implementada sem a coluna `recurring` (história 5.6) |
