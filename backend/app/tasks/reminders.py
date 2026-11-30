@@ -67,7 +67,7 @@ def send_pending(now):
             try:
                 n.provider_message_id = send_sms(n.destination, message_for(n))
                 n.status, n.sent_at = "enviada", now
-            except Exception as e:  # rede, credencial ou recusa do Twilio: tenta no proximo minuto
+            except Exception as e:  # rede, credencial ou recusa do SMSMAIS: tenta no proximo minuto
                 n.error_message = str(e)
                 if n.attempts >= MAX_ATTEMPTS:
                     n.status = "falhou"
