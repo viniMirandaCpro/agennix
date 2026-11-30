@@ -78,10 +78,10 @@ class FakeResponse:
 
 
 @pytest.fixture
-def twilio(app, monkeypatch):
-    """Credenciais de mentira e requests.post gravando as chamadas."""
-    app.config.update(TWILIO_ACCOUNT_SID="AC1", TWILIO_AUTH_TOKEN="tok", TWILIO_FROM_NUMBER="+15550001111")
-    calls, reply = [], {"response": FakeResponse(True, {"sid": "SM123"})}
+def smsmais(app, monkeypatch):
+    """Token de mentira e requests.post gravando as chamadas."""
+    app.config.update(SMSMAIS_TOKEN="tok")
+    calls, reply = [], {"response": FakeResponse(True, {"sucesso": True, "id": 12345, "status": "queued"})}
 
     def fake_post(url, **kw):
         calls.append((url, kw))
@@ -91,27 +91,31 @@ def twilio(app, monkeypatch):
     return calls, reply
 
 
-def test_send_sms_posts_to_twilio(twilio):
-    calls, _ = twilio
-    assert send_sms("+5511987654321", "oi") == "SM123"
+def test_send_sms_posts_to_smsmais(smsmais):
+    calls, _ = smsmais
+    assert send_sms("+5511987654321", "oi") == "12345"
     url, kw = calls[0]
-    assert url == "https://api.twilio.com/2010-04-01/Accounts/AC1/Messages.json"
-    assert kw["auth"] == ("AC1", "tok")
-    assert kw["data"] == {"From": "+15550001111", "To": "+5511987654321", "Body": "oi"}
+    assert url == "https://smsmais.com/api/enviar_sms.php"
+    assert kw["headers"] == {"Authorization": "Bearer tok"}
+    assert kw["json"] == {"to": "5511987654321", "message": "oi", "tipo": "sms"}
     assert kw["timeout"] == 10
 
 
-def test_send_sms_raises_twilio_error(twilio):
-    _, reply = twilio
-    reply["response"] = FakeResponse(False, {"message": "The number is unverified"})
-    with pytest.raises(RuntimeError, match="unverified"):
+@pytest.mark.parametrize("response", [
+    FakeResponse(False, {"error": "Unauthorized: invalid token"}),
+    FakeResponse(True, {"sucesso": False, "error": "invalid token"}),
+])
+def test_send_sms_raises_provider_error(smsmais, response):
+    _, reply = smsmais
+    reply["response"] = response
+    with pytest.raises(RuntimeError, match="invalid token"):
         send_sms("+5511987654321", "oi")
 
 
-def test_send_sms_without_credentials(twilio, app):
-    calls, _ = twilio
-    app.config.update(TWILIO_ACCOUNT_SID="")
-    with pytest.raises(RuntimeError, match="Twilio não configurado"):
+def test_send_sms_without_credentials(smsmais, app):
+    calls, _ = smsmais
+    app.config.update(SMSMAIS_TOKEN="")
+    with pytest.raises(RuntimeError, match="SMSMAIS não configurado"):
         send_sms("+5511987654321", "oi")
     assert calls == []
 
@@ -157,7 +161,7 @@ def fake_sender(monkeypatch, fail_for=()):
 
     def fake(to, body):
         if to in fail_for:
-            raise ConnectionError("Twilio fora do ar")
+            raise ConnectionError("SMSMAIS fora do ar")
         sent.append((to, body))
         return f"SM{len(sent)}"
 
@@ -236,7 +240,7 @@ def test_failure_retries_then_gives_up(monkeypatch, tenant, professional, servic
     make_appt(tenant, professional, service, customer, NOW + timedelta(hours=1))
     run_once(NOW)
     n = Notification.query.one()
-    assert (n.status, n.attempts, n.error_message) == ("pendente", 1, "Twilio fora do ar")
+    assert (n.status, n.attempts, n.error_message) == ("pendente", 1, "SMSMAIS fora do ar")
     run_once(NOW)
     run_once(NOW)
     assert (n.status, n.attempts) == ("falhou", 3)

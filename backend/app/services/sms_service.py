@@ -1,7 +1,6 @@
-"""Envio de SMS pelo Twilio e texto das mensagens (Historias 5.3 e 5.12).
+"""Envio de SMS pelo SMSMAIS e texto das mensagens (Historias 5.3 e 5.12).
 
-Chamada direta na API REST com requests: o SDK do Twilio seria uma dependencia
-a mais para um unico POST.
+Chamada direta na API REST com requests: um unico POST nao justifica SDK.
 """
 import unicodedata
 from zoneinfo import ZoneInfo
@@ -12,24 +11,24 @@ from flask import current_app
 from app.extensions import db
 from app.models import Tenant
 
-TWILIO_URL = "https://api.twilio.com/2010-04-01/Accounts/{}/Messages.json"
+SMSMAIS_URL = "https://smsmais.com/api/enviar_sms.php"
 
 
 def send_sms(to, body):
-    """Envia e devolve o SID da mensagem. Qualquer recusa vira RuntimeError."""
-    cfg = current_app.config
-    sid, token, sender = cfg["TWILIO_ACCOUNT_SID"], cfg["TWILIO_AUTH_TOKEN"], cfg["TWILIO_FROM_NUMBER"]
-    if not (sid and token and sender):
-        raise RuntimeError("Twilio não configurado")
+    """Envia e devolve o id da mensagem. Qualquer recusa vira RuntimeError."""
+    token = current_app.config["SMSMAIS_TOKEN"]
+    if not token:
+        raise RuntimeError("SMSMAIS não configurado")
     r = requests.post(
-        TWILIO_URL.format(sid),
-        auth=(sid, token),
-        data={"From": sender, "To": to, "Body": body},
+        SMSMAIS_URL,
+        headers={"Authorization": f"Bearer {token}"},
+        json={"to": to.lstrip("+"), "message": body, "tipo": "sms"},
         timeout=10,
     )
-    if not r.ok:
-        raise RuntimeError(r.json().get("message", r.text))
-    return r.json()["sid"]
+    # corpo de erro nao e documentado: grava a resposta crua
+    if not r.ok or not r.json().get("sucesso"):
+        raise RuntimeError(r.text)
+    return str(r.json()["id"])
 
 
 def _ascii(text):
