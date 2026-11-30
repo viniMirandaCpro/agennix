@@ -7,9 +7,11 @@ para integradores e landing page de vendas.
 
 > **Status:** MVP implementado - login, cadastro de profissionais (com
 > expediente) e servicos, agenda do painel, agendamento publico pelo link
-> `/agendar/{slug}`, perfis de acesso (RBAC) com cadastro de usuarios e
-> confirmacao/lembrete por SMS (SMSMAIS). As demais historias (financeiro,
-> pacotes, planos, API keys, landing page) seguem como `TODO` nos arquivos.
+> `/agendar/{slug}`, perfis de acesso (RBAC) com cadastro de usuarios,
+> confirmacao/lembrete por SMS (SMSMAIS) e dashboard financeiro (receita dos
+> atendimentos concluidos, despesas, resultado e crescimento). As demais
+> historias (pacotes, planos, API keys, landing page) seguem como `TODO` nos
+> arquivos.
 
 ## Modelagem do banco
 
@@ -157,6 +159,8 @@ local (`@localhost:5432` em vez de `@db:5432`).
 
 ## Proximo passo
 
-Com agendamento, perfis e SMS de pe, a proxima historia e o dashboard
-financeiro (5.6): ja pode usar `roles_required("administrador")`, mas antes
-precisa dos modelos `payments` e `expenses` desenhados em `docs/modelagem.md`.
+Com agendamento, perfis, SMS e financeiro de pe, faltam pacotes de servico
+(trazem a tabela `payments`: com pacote, o que entra no caixa deixa de ser
+igual ao que cada profissional produziu, ver `docs/modelagem.md` 4.5),
+assinatura e planos (5.11), API keys para integradores (5.7) e a landing page
+(5.10).
