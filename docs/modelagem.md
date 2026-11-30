@@ -575,7 +575,7 @@ origem por pagamento.
 | `status` | varchar(20) | não | `pendente`, `enviada`, `falhou` |
 | `scheduled_for` | timestamptz | não | Quando deve sair (lembrete: `starts_at` − antecedência) |
 | `sent_at` | timestamptz | sim | Quando saiu |
-| `provider_message_id` | varchar(120) | sim | SID da mensagem no Twilio |
+| `provider_message_id` | varchar(120) | sim | id da mensagem no SMSMAIS |
 | `error_message` | text | sim | Diagnóstico da falha |
 | `attempts` | integer | não | Tentativas |
 
@@ -751,11 +751,14 @@ não omitido.
 | 2 | Alterações salvas imediatamente | Transação por requisição; `updated_at` |
 | 3 | Não excluir/alterar agendamento passado sem confirmação | `appointments.starts_at` comparado a `now()` na camada de serviço; exclusão é lógica (`status = 'cancelado'`, `cancelled_at`, `cancellation_reason`) |
 
-### 5.3 Lembretes automáticos por SMS (Twilio)
+### 5.3 Lembretes automáticos por SMS (SMSMAIS)
 
 > Canal trocado de WhatsApp (Evolution API) para SMS (Twilio) em 23/11/2026:
 > APIs não oficiais do WhatsApp levam ao banimento do número pela Meta. A
 > coluna `clients.whatsapp` continua guardando o celular do cliente.
+>
+> Provedor trocado de Twilio para SMSMAIS em 30/11/2026: a conta de teste do
+> Twilio só envia modelos prontos e o upgrade custa no mínimo US$ 20.
 
 | # | Critério | Onde |
 |---|---|---|
