@@ -62,3 +62,32 @@ export type User = {
   last_login_at: string | null;
   professional: { id: number; name: string } | null; // so no perfil profissional
 };
+
+export type ExpenseCategory =
+  | "aluguel"
+  | "produtos"
+  | "salarios"
+  | "comissao"
+  | "marketing"
+  | "impostos"
+  | "outros";
+
+export type Expense = {
+  id: number;
+  category: ExpenseCategory;
+  description: string;
+  amount: string;
+  incurred_on: string; // AAAA-MM-DD
+};
+
+export type FinanceLine = { id: number; name: string; count: number; total: string };
+
+export type FinanceSummary = {
+  start: string;
+  end: string;
+  revenue: string;
+  expenses: string;
+  result: string;
+  by_service: FinanceLine[];
+  by_professional: FinanceLine[];
+};

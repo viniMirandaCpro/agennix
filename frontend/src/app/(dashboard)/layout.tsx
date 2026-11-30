@@ -17,6 +17,7 @@ const NAV = [
   { href: "/agendamentos", label: "Agendamentos", roles: ALL },
   { href: "/profissionais", label: "Profissionais", roles: ADMIN },
   { href: "/servicos", label: "Serviços", roles: ADMIN },
+  { href: "/financeiro", label: "Financeiro", roles: ADMIN },
   { href: "/configuracoes", label: "Configurações", roles: ADMIN },
 ];
 
