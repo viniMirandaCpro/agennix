@@ -786,9 +786,14 @@ não omitido.
 
 ### 5.6 Dashboard financeiro
 
+> Implementado em 30/11/2026 sem `payments`: a receita é `SUM(appointments.price_charged)`
+> dos atendimentos `concluido`. Sem pacotes, caixa e produção coincidem
+> ([4.5](#45-receita-do-pacote-na-venda--e-o-que-isso-implica)); `payments` entra
+> com a história de pacotes.
+
 | # | Critério | Onde |
 |---|---|---|
-| 1 | Filtros diário a anual | `payments.paid_at`, `expenses.incurred_on` + índices |
+| 1 | Filtros diário a anual | `appointments.starts_at` (atendimentos concluídos), `expenses.incurred_on` + índices |
 | 2 | Faturamento por tipo de serviço e por profissional | `appointments.price_charged` agrupado por `service_id` / `professional_id` — ver a distinção de [4.5](#45-receita-do-pacote-na-venda--e-o-que-isso-implica) |
 | 3 | Formato monetário com somatório | `NUMERIC(10,2)` em todos os valores; formatação na apresentação |
 | — | *(da user story)* "receita bruta, **custos** e crescimento" | `expenses` — a entidade que faltava na primeira versão da estrutura |
@@ -862,3 +867,4 @@ não omitido.
 |---|---|
 | 2026-10-06 | Versão inicial: 19 tabelas, estratégia multitenant por coluna, rastreabilidade das 12 histórias |
 | 2026-11-30 | `expenses` implementada sem a coluna `recurring` (história 5.6) |
+| 2026-11-30 | Dashboard financeiro usa `price_charged` dos concluídos até existir `payments` (história 5.6) |

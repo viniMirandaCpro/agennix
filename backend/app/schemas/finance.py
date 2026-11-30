@@ -33,3 +33,23 @@ def load_expense(data):
         "amount": amount,
         "incurred_on": parse_date(data["incurred_on"], "incurred_on"),
     }
+
+
+def _money(value):
+    return f"{value:.2f}"
+
+
+def _lines(rows):
+    return [{**r, "total": _money(r["total"])} for r in rows]
+
+
+def dump_summary(s, start, end):
+    return {
+        "start": start.isoformat(),
+        "end": end.isoformat(),
+        "revenue": _money(s["revenue"]),
+        "expenses": _money(s["expenses"]),
+        "result": _money(s["result"]),
+        "by_service": _lines(s["by_service"]),
+        "by_professional": _lines(s["by_professional"]),
+    }

@@ -10,13 +10,23 @@ from app.auth.rbac import roles_required
 from app.extensions import db
 from app.models import Expense
 from app.schemas import json_body, parse_date, require
-from app.schemas.finance import dump_expense, load_expense
+from app.schemas.finance import dump_expense, dump_summary, load_expense
+from app.services.finance_service import summary
 from app.utils.tenant import get_owned, scoped
 
 
 def period_args():
     require(request.args, "start", "end")
     return parse_date(request.args["start"], "start"), parse_date(request.args["end"], "end")
+
+
+class FinanceSummary(Resource):
+    method_decorators = [login_required]
+
+    @roles_required("administrador")
+    def get(self):
+        start, end = period_args()
+        return dump_summary(summary(current_user.tenant, start, end), start, end)
 
 
 class ExpenseList(Resource):
