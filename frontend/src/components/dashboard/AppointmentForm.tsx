@@ -98,7 +98,7 @@ export default function AppointmentForm({ appointment, professionals, services, 
             <div className="space-y-2">
               <input className="input" placeholder="Nome" aria-label="Nome do cliente" required
                 value={clientName} onChange={(e) => setClientName(e.target.value)} />
-              <input className="input" placeholder="Celular (11) 91234-5678" aria-label="Celular do cliente"
+              <input className="input" placeholder="Celular 11 911112222" aria-label="Celular do cliente"
                 inputMode="tel" required value={whatsapp} onChange={(e) => setWhatsapp(onlyPhone(e.target.value))} />
               <button type="button" className="text-sm text-indigo-600 hover:underline" onClick={() => setNewClient(false)}>
                 Buscar cliente cadastrado

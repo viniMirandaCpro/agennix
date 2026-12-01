@@ -166,7 +166,7 @@ export default function BookingFlow() {
             <div>
               <label htmlFor="whatsapp" className="label">Celular</label>
               <input id="whatsapp" className="input" required inputMode="tel" autoComplete="tel"
-                placeholder="(11) 91234-5678" value={whatsapp} onChange={(e) => setWhatsapp(onlyPhone(e.target.value))} />
+                placeholder="11 911112222" value={whatsapp} onChange={(e) => setWhatsapp(onlyPhone(e.target.value))} />
             </div>
             <button type="submit" className="btn-primary w-full" disabled={saving}>
               {saving ? "Agendando..." : `Confirmar ${time}`}

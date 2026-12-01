@@ -81,12 +81,14 @@ def test_back_to_back_is_allowed(auth_client, professional, service, customer):
     assert book(auth_client, professional, service, customer, time="10:30").status_code == 201
 
 
-def test_other_professional_same_time_is_allowed(auth_client, tenant, professional, service, customer):
+def test_same_customer_with_other_professional_same_time_is_409(auth_client, tenant, professional, service, customer):
     other = Professional(tenant_id=tenant.id, name="Ana")
     db.session.add(other)
     db.session.commit()
     assert book(auth_client, professional, service, customer).status_code == 201
-    assert book(auth_client, other, service, customer).status_code == 201
+    r = book(auth_client, other, service, customer)
+    assert r.status_code == 409
+    assert "celular" in r.json["message"]
 
 
 def test_cancelled_appointment_frees_the_slot(auth_client, professional, service, customer):

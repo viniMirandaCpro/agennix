@@ -5,4 +5,8 @@ export const onlyMoney = (v: string) => {
   const i = s.search(/[.,]/);
   return i < 0 ? s : s.slice(0, i + 1) + s.slice(i + 1).replace(/[.,]/g, "");
 };
-export const onlyPhone = (v: string) => v.replace(/[^\d\s()+-]/g, "");
+// Celular no padrão "11 911112222": 11 dígitos, espaço após o DDD.
+export const onlyPhone = (v: string) => {
+  const d = onlyDigits(v).slice(0, 11);
+  return d.length > 2 ? `${d.slice(0, 2)} ${d.slice(2)}` : d;
+};

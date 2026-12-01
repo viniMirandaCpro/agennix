@@ -16,6 +16,7 @@ from app.utils.tenant import get_owned
 
 SLOT_STEP = timedelta(minutes=30)
 CONFLICT_MESSAGE = "Profissional já tem agendamento nesse horário"
+CLIENT_CONFLICT_MESSAGE = "Este celular já tem agendamento nesse horário com outro profissional"
 EXCLUSION_VIOLATION = "23P01"
 
 
@@ -46,10 +47,11 @@ def find_or_create_client(tenant_id, name, whatsapp):
     return client
 
 
-def has_conflict(tenant_id, professional_id, starts_at, ends_at, exclude_id=None):
+def has_conflict(tenant_id, professional_id, starts_at, ends_at, exclude_id=None, client_id=None):
+    """Choque do profissional; com client_id, choque do cliente (celular) com qualquer profissional."""
     q = Appointment.query.filter(
         Appointment.tenant_id == tenant_id,
-        Appointment.professional_id == professional_id,
+        Appointment.client_id == client_id if client_id else Appointment.professional_id == professional_id,
         Appointment.status != "cancelado",
         Appointment.starts_at < ends_at,
         Appointment.ends_at > starts_at,
@@ -59,9 +61,9 @@ def has_conflict(tenant_id, professional_id, starts_at, ends_at, exclude_id=None
     return db.session.query(q.exists()).scalar()
 
 
-def _reject_conflict():
+def _reject_conflict(message=CONFLICT_MESSAGE):
     db.session.rollback()  # descarta um cliente novo pendente na mesma transacao
-    abort(409, message=CONFLICT_MESSAGE)
+    abort(409, message=message)
 
 
 def _commit():
@@ -78,6 +80,8 @@ def create_appointment(tenant, *, professional, service, client, starts_at, sour
     ends_at = starts_at + timedelta(minutes=service.duration_minutes)
     if has_conflict(tenant.id, professional.id, starts_at, ends_at):
         _reject_conflict()
+    if client.id and has_conflict(tenant.id, professional.id, starts_at, ends_at, client_id=client.id):
+        _reject_conflict(CLIENT_CONFLICT_MESSAGE)  # cliente novo (sem id) nao tem outros agendamentos
     appt = Appointment(
         tenant_id=tenant.id,
         client=client,
@@ -140,6 +144,8 @@ def update_appointment(tenant, appt, data):
     if new_status != "cancelado" and (moved or reactivating):
         if has_conflict(tenant.id, professional.id, new_start, new_end, exclude_id=appt.id):
             _reject_conflict()
+        if has_conflict(tenant.id, professional.id, new_start, new_end, exclude_id=appt.id, client_id=appt.client_id):
+            _reject_conflict(CLIENT_CONFLICT_MESSAGE)
 
     if moved:  # o lembrete antigo tem horario, servico ou profissional errado; o job cria outro
         Notification.query.filter_by(appointment_id=appt.id, type="lembrete").delete()
