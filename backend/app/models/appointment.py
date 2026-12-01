@@ -29,6 +29,8 @@ class Appointment(TenantMixin, TimestampMixin, db.Model):
     created_by_user_id = db.Column(db.BigInteger, db.ForeignKey("users.id"))
     cancelled_at = db.Column(db.DateTime(timezone=True))
     cancellation_reason = db.Column(db.String(255))
+    # codigo aleatorio do link de cancelamento do cliente; nulo em agendamentos antigos
+    cancel_code = db.Column(db.String(12), unique=True)
 
     client = db.relationship("Client")
     professional = db.relationship("Professional")

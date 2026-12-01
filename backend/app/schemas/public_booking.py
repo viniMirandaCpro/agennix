@@ -38,7 +38,7 @@ def load_availability_query(args):
 
 
 def load_public_booking(data):
-    require(data, "service_id", "professional_id", "date", "time", "name", "whatsapp")
+    require(data, "service_id", "professional_id", "date", "time", "name", "whatsapp", "email")
     return {
         "professional_id": parse_int(data["professional_id"], "professional_id"),
         "service_id": parse_int(data["service_id"], "service_id"),
@@ -46,4 +46,14 @@ def load_public_booking(data):
         "time": parse_time(data["time"], "time"),
         "name": data["name"],
         "whatsapp": data["whatsapp"],
+        "email": data["email"],
+    }
+
+
+def dump_public_cancel(appt, tenant):
+    """Resumo do agendamento para a pagina de cancelamento (sem dados pessoais)."""
+    return {
+        **dump_public_booking(appt, tenant),
+        "status": appt.status,
+        "cancel_min_hours": tenant.cancel_min_hours,
     }

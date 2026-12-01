@@ -18,6 +18,9 @@ class Tenant(TimestampMixin, db.Model):
     address = db.Column(db.String(255))
     timezone = db.Column(db.String(50), nullable=False, default="America/Sao_Paulo")
     active = db.Column(db.Boolean, nullable=False, default=True)
+    # SMS e pago por mensagem: desligado por padrao; o admin liga em Configuracoes
+    sms_enabled = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
+    cancel_min_hours = db.Column(db.Integer, nullable=False, default=0, server_default="0")
 
     __table_args__ = (
         db.CheckConstraint(

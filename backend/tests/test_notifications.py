@@ -22,6 +22,26 @@ def customer(tenant):
     return c
 
 
+@pytest.fixture(autouse=True)
+def sms_on(tenant):
+    """SMS vem desligado por padrao; os testes de SMS daqui ligam, os de email desligam."""
+    tenant.sms_enabled = True
+    db.session.commit()
+
+
+@pytest.fixture(autouse=True)
+def emails(monkeypatch):
+    """Substitui o envio de email do job: grava (destino, assunto, html)."""
+    out = []
+
+    def fake(to, subject, html):
+        out.append((to, subject, html))
+        return f"EM{len(out)}"
+
+    monkeypatch.setattr("app.tasks.reminders.send_email", fake)
+    return out
+
+
 def make_appt(tenant, professional, service, customer, starts_at, *, created_at=None, status="confirmado"):
     a = Appointment(
         tenant_id=tenant.id,
@@ -136,12 +156,21 @@ def test_message_uses_tenant_timezone(tenant, professional, service, customer):
     assert message_for(notify(appt, "lembrete")).endswith("em 30/11 as 23:30.")
 
 
-def test_public_booking_queues_confirmation(client, professional, service):
+def test_public_booking_queues_confirmation_by_email_and_sms(client, professional, service):
     assert public_book(client, professional, service).status_code == 201
-    n = Notification.query.one()
-    assert (n.type, n.channel, n.status, n.destination, n.attempts) == (
-        "confirmacao", "sms", "pendente", "+5511987654321", 0
+    got = {n.channel: n for n in Notification.query}
+    assert set(got) == {"email", "sms"}
+    assert (got["sms"].type, got["sms"].status, got["sms"].destination, got["sms"].attempts) == (
+        "confirmacao", "pendente", "+5511987654321", 0
     )
+    assert got["email"].destination == "maria@teste.dev"
+
+
+def test_sms_off_queues_only_email(client, tenant, professional, service):
+    tenant.sms_enabled = False
+    db.session.commit()
+    assert public_book(client, professional, service).status_code == 201
+    assert [n.channel for n in Notification.query] == ["email"]
 
 
 def test_panel_booking_has_no_confirmation(auth_client, professional, service, customer):
@@ -152,7 +181,7 @@ def test_panel_booking_has_no_confirmation(auth_client, professional, service, c
 def test_conflicting_public_booking_leaves_no_notification(client, professional, service):
     assert public_book(client, professional, service).status_code == 201
     assert public_book(client, professional, service, whatsapp="11912345678").status_code == 409
-    assert Notification.query.count() == 1
+    assert Notification.query.count() == 2  # so as da primeira reserva (email + sms)
 
 
 def fake_sender(monkeypatch, fail_for=()):
@@ -210,19 +239,45 @@ def test_no_reminder_for_started_appointment(sent, tenant, professional, service
     assert sent == [] and Notification.query.count() == 0
 
 
-def test_no_reminder_for_client_without_phone(sent, tenant, professional, service):
+def test_client_without_phone_gets_only_email_reminder(sent, emails, tenant, professional, service):
     no_phone = Client(tenant_id=tenant.id, name="Ana", email="ana@x.dev")
     db.session.add(no_phone)
     make_appt(tenant, professional, service, no_phone, NOW + timedelta(hours=1))
     run_once(NOW)
-    assert sent == [] and Notification.query.count() == 0
+    assert sent == []
+    assert [(to, "lembrete" in subject) for to, subject, _ in emails] == [("ana@x.dev", True)]
 
 
-def test_confirmation_is_sent_by_job(sent, client, professional, service):
+def test_reminder_goes_by_email_and_sms_when_both_exist(sent, emails, tenant, professional, service, customer):
+    customer.email = "maria@teste.dev"
+    make_appt(tenant, professional, service, customer, NOW + timedelta(hours=1))
+    run_once(NOW)
+    assert len(sent) == 1 and [e[0] for e in emails] == ["maria@teste.dev"]
+
+
+def test_reminder_sms_off_sends_only_email(sent, emails, tenant, professional, service, customer):
+    tenant.sms_enabled = False
+    customer.email = "maria@teste.dev"
+    make_appt(tenant, professional, service, customer, NOW + timedelta(hours=1))
+    run_once(NOW)
+    assert sent == [] and len(emails) == 1
+
+
+def test_confirmation_is_sent_by_job(sent, emails, client, professional, service):
     public_book(client, professional, service)
     run_once()
     assert len(sent) == 1 and "confirmado" in sent[0][1]
-    assert Notification.query.one().status == "enviada"
+    assert len(emails) == 1 and emails[0][0] == "maria@teste.dev"
+    assert {n.status for n in Notification.query} == {"enviada"}
+
+
+def test_messages_carry_cancel_link(sent, emails, client, professional, service):
+    public_book(client, professional, service)
+    run_once()
+    code = Appointment.query.one().cancel_code
+    link = f"http://localhost:3000/c/{code}"
+    assert sent[0][1].endswith(f"Cancelar: {link}")
+    assert link in emails[0][2]
 
 
 def test_cancelled_before_confirmation_is_not_sent(sent, client, professional, service):
@@ -230,9 +285,8 @@ def test_cancelled_before_confirmation_is_not_sent(sent, client, professional, s
     Appointment.query.one().status = "cancelado"
     db.session.commit()
     run_once()
-    n = Notification.query.one()
     assert sent == []
-    assert (n.status, n.error_message) == ("falhou", "Agendamento cancelado")
+    assert {(n.status, n.error_message) for n in Notification.query} == {("falhou", "Agendamento cancelado")}
 
 
 def test_failure_retries_then_gives_up(monkeypatch, tenant, professional, service, customer):

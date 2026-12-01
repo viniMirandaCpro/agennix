@@ -119,11 +119,26 @@ docker compose exec backend flask create-tenant --name "Salao X" --slug salao-x 
 O `docker compose up` tambem sobe o servico `scheduler` (`flask scheduler`),
 que a cada minuto cria os lembretes da janela e envia os SMS pendentes.
 
+### E-mail (Resend) e cancelamento pelo cliente
+
+O agendamento publico exige nome, celular e e-mail. A confirmacao e o lembrete
+saem por e-mail (Resend) com um link `FRONTEND_URL/c/<codigo>`, onde o cliente
+cancela sozinho (o horario volta a ficar livre). O SMS fica **desligado** por
+padrao: o administrador liga em Configuracoes > Avisos ao cliente, onde tambem
+define a antecedencia minima de cancelamento (0 = ate o horario).
+
+1. Crie uma conta em resend.com e verifique o dominio de envio.
+2. Preencha `RESEND_API_KEY`, `MAIL_FROM` (ex.: `Agennix <avisos@seudominio.com>`)
+   e `FRONTEND_URL` em `backend/.env`.
+3. `docker compose up -d --force-recreate backend scheduler`.
+
+Sem chave, os e-mails ficam em `notifications` com o erro `Resend não configurado`.
+
 ### SMS (SMSMAIS)
 
 Funcionamento, operacao, decisoes e pendencias: **[docs/sms.md](docs/sms.md)**.
 
-A confirmacao sai quando o cliente agenda pelo link publico; o lembrete sai
+So envia se o admin ligou o SMS. A confirmacao sai quando o cliente agenda pelo link publico; o lembrete sai
 `REMINDER_HOURS_BEFORE` horas (padrao 2) antes de qualquer agendamento. Sem
 credenciais, as mensagens ficam em `notifications` com o erro
 `SMSMAIS não configurado` e viram `falhou` na 3a tentativa.

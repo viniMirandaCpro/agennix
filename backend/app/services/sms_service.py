@@ -10,6 +10,7 @@ from flask import current_app
 
 from app.extensions import db
 from app.models import Tenant
+from app.services.appointment_service import cancel_url
 
 SMSMAIS_URL = "https://smsmais.com/api/enviar_sms.php"
 
@@ -47,4 +48,6 @@ def message_for(notification):
         text = f"{tenant.name}: Ola {name}, seu horario de {what} esta confirmado para {when}."
     else:
         text = f"{tenant.name}: Ola {name}, lembrete: {what} em {when}."
+    if appt.cancel_code:
+        text += f" Cancelar: {cancel_url(appt)}"
     return _ascii(text)
