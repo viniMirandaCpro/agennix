@@ -1,6 +1,6 @@
 """SMS de confirmacao e de lembrete de um agendamento (Historias 5.3 e 5.12).
 
-UNIQUE (appointment_id, type) impede enviar o mesmo lembrete duas vezes.
+UNIQUE (appointment_id, type, channel) impede enviar o mesmo aviso duas vezes pelo mesmo canal.
 Ver docs/modelagem.md secoes 3.19 e 4.6.
 """
 from app.extensions import db
@@ -36,6 +36,8 @@ class Notification(TenantMixin, TimestampMixin, db.Model):
         db.CheckConstraint(_in("type", TYPES), name="ck_notifications_type"),
         db.CheckConstraint(_in("channel", CHANNELS), name="ck_notifications_channel"),
         db.CheckConstraint(_in("status", STATUSES), name="ck_notifications_status"),
-        db.UniqueConstraint("appointment_id", "type", name="notifications_unique_per_appointment"),
+        db.UniqueConstraint(
+            "appointment_id", "type", "channel", name="notifications_unique_per_appointment"
+        ),
         db.Index("ix_notifications_status_scheduled", "status", "scheduled_for"),
     )

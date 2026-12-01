@@ -16,6 +16,10 @@ class Config:
     ERROR_404_HELP = False
     SMSMAIS_TOKEN = os.environ.get("SMSMAIS_TOKEN", "")
     REMINDER_HOURS_BEFORE = int(os.environ.get("REMINDER_HOURS_BEFORE", 2))
+    RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
+    MAIL_FROM = os.environ.get("MAIL_FROM", "")
+    # base dos links enviados ao cliente (/c/<codigo>)
+    FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3000").rstrip("/")
 
 
 class DevConfig(Config):
@@ -30,6 +34,9 @@ class TestConfig(Config):
     TESTING = True
     # Testes nao dependem do backend/.env nem usam credencial real
     SMSMAIS_TOKEN = ""
+    RESEND_API_KEY = ""
+    MAIL_FROM = ""
+    FRONTEND_URL = "http://localhost:3000"
     REMINDER_HOURS_BEFORE = 2
     SQLALCHEMY_DATABASE_URI = os.environ.get(
         "TEST_DATABASE_URL",

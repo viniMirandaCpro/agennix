@@ -63,6 +63,8 @@ export type User = {
   professional: { id: number; name: string } | null; // so no perfil profissional
 };
 
+export type TenantSettings = { sms_enabled: boolean; cancel_min_hours: number };
+
 export type ExpenseCategory =
   | "aluguel"
   | "produtos"
