@@ -79,3 +79,15 @@ def test_client_search_accepts_formatted_phone(auth_client, tenant):
     db.session.add(Client(tenant_id=tenant.id, name="Pedro", whatsapp="+5511988880002"))
     db.session.commit()
     assert [c["name"] for c in auth_client.get("/api/clients?q=(11) 98888").json] == ["Pedro"]
+
+
+def test_create_tenant_command(app):
+    from app.models import Tenant, User
+    from app.seed import create_tenant_command
+
+    args = ["--name", "Salao X", "--slug", "salao-x", "--admin-email", "a@x.dev",
+            "--admin-password", "senha123"]
+    runner = app.test_cli_runner()
+    assert runner.invoke(create_tenant_command, args).exit_code == 0
+    assert Tenant.query.filter_by(slug="salao-x").one().id == User.query.filter_by(email="a@x.dev").one().tenant_id
+    assert runner.invoke(create_tenant_command, args).exit_code != 0  # slug repetido

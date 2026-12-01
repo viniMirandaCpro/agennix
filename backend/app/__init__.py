@@ -31,9 +31,10 @@ def create_app(config_object="config.DevConfig"):
     api = Api(app, prefix="/api")
     register_resources(api)
 
-    from app.seed import seed_command
+    from app.seed import create_tenant_command, seed_command
     from app.tasks import scheduler_command
 
     app.cli.add_command(seed_command)
+    app.cli.add_command(create_tenant_command)
     app.cli.add_command(scheduler_command)
     return app

@@ -95,6 +95,13 @@ docker compose exec backend flask db upgrade
 docker compose exec backend flask seed
 ```
 
+Para criar outro estabelecimento (pede a senha do administrador):
+
+```bash
+docker compose exec backend flask create-tenant --name "Salao X" --slug salao-x \
+  --segment salao --admin-email admin@salaox.com
+```
+
 - Painel: http://localhost:3000/login - senha `agennix123` para os tres perfis:
 
   | Login | Perfil | O que acessa |

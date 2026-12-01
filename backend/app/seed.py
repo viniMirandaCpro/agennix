@@ -1,4 +1,6 @@
-"""`flask seed`: cria o estabelecimento de demonstracao. Idempotente pelo slug."""
+"""`flask seed`: estabelecimento de demonstracao (idempotente pelo slug).
+`flask create-tenant`: novo estabelecimento + administrador."""
+import re
 from decimal import Decimal
 
 import click
@@ -48,3 +50,31 @@ def seed_command():
         "Seed aplicado: logins admin@, atendente@ e carlos@agennix.dev / agennix123,"
         " link publico /agendar/demo"
     )
+
+
+SEGMENTS = ("barbearia", "salao", "clinica", "estudio", "consultorio", "outro")
+
+
+@click.command("create-tenant")
+@click.option("--name", required=True, help="Nome do estabelecimento")
+@click.option("--slug", required=True, help="URL publica: /agendar/<slug>")
+@click.option("--segment", type=click.Choice(SEGMENTS), default="outro", show_default=True)
+@click.option("--admin-email", required=True)
+@click.option("--admin-name", default="Administrador", show_default=True)
+@click.password_option("--admin-password", help="Senha do administrador (pergunta se omitida)")
+def create_tenant_command(name, slug, segment, admin_email, admin_name, admin_password):
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+        raise click.UsageError("slug deve ter so minusculas, numeros e hifens.")
+    if Tenant.query.filter_by(slug=slug).first():
+        raise click.UsageError(f"slug '{slug}' ja existe.")
+    if User.query.filter_by(email=admin_email).first():
+        raise click.UsageError(f"email '{admin_email}' ja esta em uso (e unico global).")
+
+    tenant = Tenant(name=name, slug=slug, segment=segment)
+    db.session.add(tenant)
+    db.session.flush()
+    admin = User(tenant_id=tenant.id, name=admin_name, email=admin_email, role="administrador")
+    admin.set_password(admin_password)
+    db.session.add(admin)
+    db.session.commit()
+    click.echo(f"Tenant '{slug}' criado. Admin: {admin_email}. Link publico: /agendar/{slug}")
