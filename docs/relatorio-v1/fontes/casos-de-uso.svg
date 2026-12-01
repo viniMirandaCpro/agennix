@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="740" viewBox="0 0 960 740"><rect width="100%" height="100%" fill="#fff"/><rect x="175" y="12" width="635" height="696" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="492" y="38" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="16">Sistema Agennix</text>
+<ellipse cx="345" cy="90" rx="145" ry="31" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="345" y="86" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >UC05 Manter profissionais</text>
+<text x="345" y="104" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >e expediente</text>
+<ellipse cx="345" cy="165" rx="145" ry="31" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="345" y="170" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >UC06 Manter serviços</text>
+<ellipse cx="345" cy="240" rx="145" ry="31" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="345" y="236" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >UC07 Manter usuários</text>
+<text x="345" y="254" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >e perfis de acesso</text>
+<ellipse cx="345" cy="320" rx="145" ry="31" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="345" y="316" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >UC03 Gerenciar agendamentos</text>
+<text x="345" y="334" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >(criar, editar, concluir, cancelar)</text>
+<ellipse cx="345" cy="405" rx="145" ry="31" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="345" y="401" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >UC01 Autenticar-se</text>
+<text x="345" y="419" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >(login e logout)</text>
+<ellipse cx="345" cy="480" rx="145" ry="31" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="345" y="476" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >UC02 Consultar agenda</text>
+<text x="345" y="494" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >(dia, semana, mês, filtros)</text>
+<ellipse cx="345" cy="580" rx="145" ry="31" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="345" y="576" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >UC08 Agendar pelo</text>
+<text x="345" y="594" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >link público</text>
+<ellipse cx="680" cy="320" rx="118" ry="31" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="680" y="316" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >UC04 Cadastrar cliente</text>
+<text x="680" y="334" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >no agendamento</text>
+<ellipse cx="680" cy="580" rx="118" ry="31" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="680" y="576" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >UC09 Enviar confirmação</text>
+<text x="680" y="594" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >por SMS</text>
+<ellipse cx="680" cy="660" rx="118" ry="31" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="680" y="656" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >UC10 Enviar lembrete</text>
+<text x="680" y="674" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" >por SMS</text>
+<circle cx="85" cy="143" r="11" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<path d="M85 154 V181 M67 165 H103 M85 181 L71 203 M85 181 L99 203" stroke="#000" stroke-width="1.6" fill="none"/>
+<text x="85" y="223" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Administrador</text>
+<circle cx="85" cy="368" r="11" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<path d="M85 379 V406 M67 390 H103 M85 406 L71 428 M85 406 L99 428" stroke="#000" stroke-width="1.6" fill="none"/>
+<text x="85" y="448" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Atendente</text>
+<circle cx="85" cy="498" r="11" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<path d="M85 509 V536 M67 520 H103 M85 536 L71 558 M85 536 L99 558" stroke="#000" stroke-width="1.6" fill="none"/>
+<text x="85" y="578" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Profissional</text>
+<circle cx="85" cy="608" r="11" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<path d="M85 619 V646 M67 630 H103 M85 646 L71 668 M85 646 L99 668" stroke="#000" stroke-width="1.6" fill="none"/>
+<text x="85" y="688" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Cliente final</text>
+<circle cx="885" cy="498" r="11" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<path d="M885 509 V536 M867 520 H903 M885 536 L871 558 M885 536 L899 558" stroke="#000" stroke-width="1.6" fill="none"/>
+<text x="885" y="578" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Twilio</text>
+<text x="885" y="595" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-size="13">(sistema externo)</text>
+<circle cx="885" cy="628" r="11" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<path d="M885 639 V666 M867 650 H903 M885 666 L871 688 M885 666 L899 688" stroke="#000" stroke-width="1.6" fill="none"/>
+<text x="885" y="708" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Agendador</text>
+<text x="885" y="725" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-size="13">(tempo)</text>
+<line x1="85" y1="232" x2="85" y2="334" stroke="#000" stroke-width="1.3"/><polygon points="85,348 77,334 93,334" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<line x1="107" y1="165" x2="203.41920665487967" y2="96.69236943333027" stroke="#000" stroke-width="1.2"/>
+<line x1="107" y1="165" x2="200" y2="165" stroke="#000" stroke-width="1.2"/>
+<line x1="107" y1="165" x2="203.41920665487967" y2="233.30763056666973" stroke="#000" stroke-width="1.2"/>
+<line x1="107" y1="390" x2="202.9920489554713" y2="326.2650566637292" stroke="#000" stroke-width="1.2"/>
+<line x1="107" y1="390" x2="200.14155506658818" y2="403.6305399113438" stroke="#000" stroke-width="1.2"/>
+<line x1="107" y1="390" x2="204.84891042292497" y2="472.0502533223088" stroke="#000" stroke-width="1.2"/>
+<line x1="107" y1="520" x2="207.67676638683997" y2="414.95304949507147" stroke="#000" stroke-width="1.2"/>
+<line x1="107" y1="520" x2="200.99769724787848" y2="483.6303101534148" stroke="#000" stroke-width="1.2"/>
+<line x1="107" y1="630" x2="201.54993008909491" y2="584.520485396352" stroke="#000" stroke-width="1.2"/>
+<line x1="863" y1="520" x2="795.9851625321575" y2="574.2958116787463" stroke="#000" stroke-width="1.2"/>
+<line x1="863" y1="520" x2="788.1341077640803" y2="647.591167961499" stroke="#000" stroke-width="1.2"/>
+<line x1="863" y1="650" x2="797.9426073814061" y2="659.0332573165458" stroke="#000" stroke-width="1.2"/>
+<line x1="562" y1="320" x2="490" y2="320" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4"/>
+<polyline points="501,314 490,320 501,326" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="526" y="312" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-size="13">«extend»</text>
+<line x1="490" y1="580" x2="562" y2="580" stroke="#000" stroke-width="1.2" stroke-dasharray="6 4"/>
+<polyline points="551,586 562,580 551,574" fill="none" stroke="#000" stroke-width="1.3"/>
+<text x="526" y="572" text-anchor="middle" font-size="15" font-family="Arial, Helvetica, sans-serif" font-size="13">«include»</text></svg>

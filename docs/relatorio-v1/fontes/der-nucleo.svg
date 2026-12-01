@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="870" viewBox="0 0 870 870"><rect width="100%" height="100%" fill="#fff"/><rect x="20" y="40" width="230" height="182" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="20" y="40" width="230" height="28" fill="#e6e6e6" stroke="#333" stroke-width="1.2"/>
+<text x="135" y="59" text-anchor="middle" font-size="14" font-weight="bold" font-family="Arial, Helvetica, sans-serif">USERS</text>
+<text x="28" y="83" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="106" y="83" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-decoration="underline">id</text>
+<text x="242" y="83" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">PK</text>
+<rect x="20.6" y="90" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="28" y="105" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="106" y="105" font-size="13" font-family="Arial, Helvetica, sans-serif">tenant_id</text>
+<text x="242" y="105" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<text x="28" y="127" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="106" y="127" font-size="13" font-family="Arial, Helvetica, sans-serif">name</text>
+<rect x="20.6" y="134" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="28" y="149" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="106" y="149" font-size="13" font-family="Arial, Helvetica, sans-serif">email</text>
+<text x="242" y="149" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">UK</text>
+<text x="28" y="171" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="106" y="171" font-size="13" font-family="Arial, Helvetica, sans-serif">password_hash</text>
+<rect x="20.6" y="178" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="28" y="193" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="106" y="193" font-size="13" font-family="Arial, Helvetica, sans-serif">role</text>
+<text x="28" y="215" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">boolean</text>
+<text x="106" y="215" font-size="13" font-family="Arial, Helvetica, sans-serif">active</text>
+<line x1="100" y1="68" x2="100" y2="222" stroke="#bbb"/>
+<rect x="320" y="40" width="230" height="160" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="320" y="40" width="230" height="28" fill="#e6e6e6" stroke="#333" stroke-width="1.2"/>
+<text x="435" y="59" text-anchor="middle" font-size="14" font-weight="bold" font-family="Arial, Helvetica, sans-serif">TENANTS</text>
+<text x="328" y="83" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="406" y="83" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-decoration="underline">id</text>
+<text x="542" y="83" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">PK</text>
+<rect x="320.6" y="90" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="328" y="105" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="406" y="105" font-size="13" font-family="Arial, Helvetica, sans-serif">name</text>
+<text x="328" y="127" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="406" y="127" font-size="13" font-family="Arial, Helvetica, sans-serif">slug</text>
+<text x="542" y="127" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">UK</text>
+<rect x="320.6" y="134" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="328" y="149" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="406" y="149" font-size="13" font-family="Arial, Helvetica, sans-serif">segment</text>
+<text x="328" y="171" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="406" y="171" font-size="13" font-family="Arial, Helvetica, sans-serif">timezone</text>
+<rect x="320.6" y="178" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="328" y="193" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">boolean</text>
+<text x="406" y="193" font-size="13" font-family="Arial, Helvetica, sans-serif">active</text>
+<line x1="400" y1="68" x2="400" y2="200" stroke="#bbb"/>
+<rect x="620" y="40" width="230" height="138" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="620" y="40" width="230" height="28" fill="#e6e6e6" stroke="#333" stroke-width="1.2"/>
+<text x="735" y="59" text-anchor="middle" font-size="14" font-weight="bold" font-family="Arial, Helvetica, sans-serif">SERVICES</text>
+<text x="628" y="83" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="706" y="83" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-decoration="underline">id</text>
+<text x="842" y="83" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">PK</text>
+<rect x="620.6" y="90" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="628" y="105" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="706" y="105" font-size="13" font-family="Arial, Helvetica, sans-serif">tenant_id</text>
+<text x="842" y="105" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<text x="628" y="127" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="706" y="127" font-size="13" font-family="Arial, Helvetica, sans-serif">name</text>
+<rect x="620.6" y="134" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="628" y="149" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">integer</text>
+<text x="706" y="149" font-size="13" font-family="Arial, Helvetica, sans-serif">duration_minutes</text>
+<text x="628" y="171" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">numeric</text>
+<text x="706" y="171" font-size="13" font-family="Arial, Helvetica, sans-serif">price</text>
+<line x1="700" y1="68" x2="700" y2="178" stroke="#bbb"/>
+<rect x="20" y="330" width="230" height="138" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="20" y="330" width="230" height="28" fill="#e6e6e6" stroke="#333" stroke-width="1.2"/>
+<text x="135" y="349" text-anchor="middle" font-size="14" font-weight="bold" font-family="Arial, Helvetica, sans-serif">PROFESSIONALS</text>
+<text x="28" y="373" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="106" y="373" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-decoration="underline">id</text>
+<text x="242" y="373" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">PK</text>
+<rect x="20.6" y="380" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="28" y="395" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="106" y="395" font-size="13" font-family="Arial, Helvetica, sans-serif">tenant_id</text>
+<text x="242" y="395" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<text x="28" y="417" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="106" y="417" font-size="13" font-family="Arial, Helvetica, sans-serif">user_id</text>
+<text x="242" y="417" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<rect x="20.6" y="424" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="28" y="439" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="106" y="439" font-size="13" font-family="Arial, Helvetica, sans-serif">name</text>
+<text x="28" y="461" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">boolean</text>
+<text x="106" y="461" font-size="13" font-family="Arial, Helvetica, sans-serif">active</text>
+<line x1="100" y1="358" x2="100" y2="468" stroke="#bbb"/>
+<rect x="320" y="330" width="230" height="270" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="320" y="330" width="230" height="28" fill="#e6e6e6" stroke="#333" stroke-width="1.2"/>
+<text x="435" y="349" text-anchor="middle" font-size="14" font-weight="bold" font-family="Arial, Helvetica, sans-serif">APPOINTMENTS</text>
+<text x="328" y="373" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="406" y="373" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-decoration="underline">id</text>
+<text x="542" y="373" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">PK</text>
+<rect x="320.6" y="380" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="328" y="395" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="406" y="395" font-size="13" font-family="Arial, Helvetica, sans-serif">tenant_id</text>
+<text x="542" y="395" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<text x="328" y="417" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="406" y="417" font-size="13" font-family="Arial, Helvetica, sans-serif">client_id</text>
+<text x="542" y="417" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<rect x="320.6" y="424" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="328" y="439" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="406" y="439" font-size="13" font-family="Arial, Helvetica, sans-serif">professional_id</text>
+<text x="542" y="439" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<text x="328" y="461" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="406" y="461" font-size="13" font-family="Arial, Helvetica, sans-serif">service_id</text>
+<text x="542" y="461" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<rect x="320.6" y="468" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="328" y="483" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="406" y="483" font-size="13" font-family="Arial, Helvetica, sans-serif">created_by_user_id</text>
+<text x="542" y="483" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<text x="328" y="505" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">timestamptz</text>
+<text x="406" y="505" font-size="13" font-family="Arial, Helvetica, sans-serif">starts_at</text>
+<rect x="320.6" y="512" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="328" y="527" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">timestamptz</text>
+<text x="406" y="527" font-size="13" font-family="Arial, Helvetica, sans-serif">ends_at</text>
+<text x="328" y="549" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="406" y="549" font-size="13" font-family="Arial, Helvetica, sans-serif">status</text>
+<rect x="320.6" y="556" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="328" y="571" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">numeric</text>
+<text x="406" y="571" font-size="13" font-family="Arial, Helvetica, sans-serif">price_charged</text>
+<text x="328" y="593" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="406" y="593" font-size="13" font-family="Arial, Helvetica, sans-serif">source</text>
+<line x1="400" y1="358" x2="400" y2="600" stroke="#bbb"/>
+<rect x="620" y="330" width="230" height="138" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="620" y="330" width="230" height="28" fill="#e6e6e6" stroke="#333" stroke-width="1.2"/>
+<text x="735" y="349" text-anchor="middle" font-size="14" font-weight="bold" font-family="Arial, Helvetica, sans-serif">CLIENTS</text>
+<text x="628" y="373" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="706" y="373" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-decoration="underline">id</text>
+<text x="842" y="373" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">PK</text>
+<rect x="620.6" y="380" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="628" y="395" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="706" y="395" font-size="13" font-family="Arial, Helvetica, sans-serif">tenant_id</text>
+<text x="842" y="395" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<text x="628" y="417" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="706" y="417" font-size="13" font-family="Arial, Helvetica, sans-serif">name</text>
+<rect x="620.6" y="424" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="628" y="439" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="706" y="439" font-size="13" font-family="Arial, Helvetica, sans-serif">whatsapp</text>
+<text x="628" y="461" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="706" y="461" font-size="13" font-family="Arial, Helvetica, sans-serif">email</text>
+<line x1="700" y1="358" x2="700" y2="468" stroke="#bbb"/>
+<rect x="20" y="560" width="230" height="160" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="20" y="560" width="230" height="28" fill="#e6e6e6" stroke="#333" stroke-width="1.2"/>
+<text x="135" y="579" text-anchor="middle" font-size="14" font-weight="bold" font-family="Arial, Helvetica, sans-serif">WORKING_HOURS</text>
+<text x="28" y="603" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="106" y="603" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-decoration="underline">id</text>
+<text x="242" y="603" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">PK</text>
+<rect x="20.6" y="610" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="28" y="625" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="106" y="625" font-size="13" font-family="Arial, Helvetica, sans-serif">tenant_id</text>
+<text x="242" y="625" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<text x="28" y="647" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="106" y="647" font-size="13" font-family="Arial, Helvetica, sans-serif">professional_id</text>
+<text x="242" y="647" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<rect x="20.6" y="654" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="28" y="669" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">smallint</text>
+<text x="106" y="669" font-size="13" font-family="Arial, Helvetica, sans-serif">weekday</text>
+<text x="28" y="691" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">time</text>
+<text x="106" y="691" font-size="13" font-family="Arial, Helvetica, sans-serif">start_time</text>
+<rect x="20.6" y="698" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="28" y="713" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">time</text>
+<text x="106" y="713" font-size="13" font-family="Arial, Helvetica, sans-serif">end_time</text>
+<line x1="100" y1="588" x2="100" y2="720" stroke="#bbb"/>
+<rect x="320" y="660" width="230" height="182" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="320" y="660" width="230" height="28" fill="#e6e6e6" stroke="#333" stroke-width="1.2"/>
+<text x="435" y="679" text-anchor="middle" font-size="14" font-weight="bold" font-family="Arial, Helvetica, sans-serif">NOTIFICATIONS</text>
+<text x="328" y="703" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="406" y="703" font-size="13" font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-decoration="underline">id</text>
+<text x="542" y="703" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">PK</text>
+<rect x="320.6" y="710" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="328" y="725" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="406" y="725" font-size="13" font-family="Arial, Helvetica, sans-serif">tenant_id</text>
+<text x="542" y="725" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<text x="328" y="747" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">bigint</text>
+<text x="406" y="747" font-size="13" font-family="Arial, Helvetica, sans-serif">appointment_id</text>
+<text x="542" y="747" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Helvetica, sans-serif">FK</text>
+<rect x="320.6" y="754" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="328" y="769" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="406" y="769" font-size="13" font-family="Arial, Helvetica, sans-serif">type</text>
+<text x="328" y="791" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">varchar</text>
+<text x="406" y="791" font-size="13" font-family="Arial, Helvetica, sans-serif">status</text>
+<rect x="320.6" y="798" width="228.8" height="22" fill="#f5f5f5"/>
+<text x="328" y="813" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">timestamptz</text>
+<text x="406" y="813" font-size="13" font-family="Arial, Helvetica, sans-serif">scheduled_for</text>
+<text x="328" y="835" font-size="12" fill="#444" font-family="Arial, Helvetica, sans-serif">integer</text>
+<text x="406" y="835" font-size="13" font-family="Arial, Helvetica, sans-serif">attempts</text>
+<line x1="400" y1="688" x2="400" y2="842" stroke="#bbb"/>
+<polyline points="320,90 250,90" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="313" y1="97" x2="313" y2="83" stroke="#333" stroke-width="1.3"/><line x1="307" y1="97" x2="307" y2="83" stroke="#333" stroke-width="1.3"/>
+<line x1="263" y1="90" x2="250" y2="90" stroke="#333" stroke-width="1.3"/><line x1="263" y1="90" x2="250" y2="82" stroke="#333" stroke-width="1.3"/><line x1="263" y1="90" x2="250" y2="98" stroke="#333" stroke-width="1.3"/><circle cx="270" cy="90" r="5" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="271.1" y="66" width="27.799999999999997" height="16" fill="#fff"/><text x="285" y="78" text-anchor="middle" font-size="12" font-style="italic" font-family="Arial, Helvetica, sans-serif">tem</text>
+<polyline points="550,90 620,90" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="557" y1="83" x2="557" y2="97" stroke="#333" stroke-width="1.3"/><line x1="563" y1="83" x2="563" y2="97" stroke="#333" stroke-width="1.3"/>
+<line x1="607" y1="90" x2="620" y2="90" stroke="#333" stroke-width="1.3"/><line x1="607" y1="90" x2="620" y2="98" stroke="#333" stroke-width="1.3"/><line x1="607" y1="90" x2="620" y2="82" stroke="#333" stroke-width="1.3"/><circle cx="600" cy="90" r="5" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="557.9" y="66" width="54.199999999999996" height="16" fill="#fff"/><text x="585" y="78" text-anchor="middle" font-size="12" font-style="italic" font-family="Arial, Helvetica, sans-serif">oferece</text>
+<polyline points="320,180 290,180 290,300 200,300 200,330" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="313" y1="187" x2="313" y2="173" stroke="#333" stroke-width="1.3"/><line x1="307" y1="187" x2="307" y2="173" stroke="#333" stroke-width="1.3"/>
+<line x1="200" y1="317" x2="200" y2="330" stroke="#333" stroke-width="1.3"/><line x1="200" y1="317" x2="192" y2="330" stroke="#333" stroke-width="1.3"/><line x1="200" y1="317" x2="208" y2="330" stroke="#333" stroke-width="1.3"/><circle cx="200" cy="310" r="5" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="231.1" y="290" width="27.799999999999997" height="16" fill="#fff"/><text x="245" y="302" text-anchor="middle" font-size="12" font-style="italic" font-family="Arial, Helvetica, sans-serif">tem</text>
+<polyline points="550,180 580,180 580,300 700,300 700,330" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="557" y1="173" x2="557" y2="187" stroke="#333" stroke-width="1.3"/><line x1="563" y1="173" x2="563" y2="187" stroke="#333" stroke-width="1.3"/>
+<line x1="700" y1="317" x2="700" y2="330" stroke="#333" stroke-width="1.3"/><line x1="700" y1="317" x2="692" y2="330" stroke="#333" stroke-width="1.3"/><line x1="700" y1="317" x2="708" y2="330" stroke="#333" stroke-width="1.3"/><circle cx="700" cy="310" r="5" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="641.1" y="290" width="27.799999999999997" height="16" fill="#fff"/><text x="655" y="302" text-anchor="middle" font-size="12" font-style="italic" font-family="Arial, Helvetica, sans-serif">tem</text>
+<polyline points="80,222 80,330" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="87" y1="230" x2="73" y2="230" stroke="#333" stroke-width="1.3"/><circle cx="80" cy="241" r="5" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<line x1="73" y1="322" x2="87" y2="322" stroke="#333" stroke-width="1.3"/><circle cx="80" cy="311" r="5" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="49.6" y="266" width="60.8" height="16" fill="#fff"/><text x="80" y="278" text-anchor="middle" font-size="12" font-style="italic" font-family="Arial, Helvetica, sans-serif">pode ser</text>
+<polyline points="150,222 150,262 270,262 270,500 320,500" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="157" y1="230" x2="143" y2="230" stroke="#333" stroke-width="1.3"/><circle cx="150" cy="241" r="5" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<line x1="307" y1="500" x2="320" y2="500" stroke="#333" stroke-width="1.3"/><line x1="307" y1="500" x2="320" y2="508" stroke="#333" stroke-width="1.3"/><line x1="307" y1="500" x2="320" y2="492" stroke="#333" stroke-width="1.3"/><circle cx="300" cy="500" r="5" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="192.8" y="252" width="34.4" height="16" fill="#fff"/><text x="210" y="264" text-anchor="middle" font-size="12" font-style="italic" font-family="Arial, Helvetica, sans-serif">cria</text>
+<polyline points="250,400 320,400" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="257" y1="393" x2="257" y2="407" stroke="#333" stroke-width="1.3"/><line x1="263" y1="393" x2="263" y2="407" stroke="#333" stroke-width="1.3"/>
+<line x1="307" y1="400" x2="320" y2="400" stroke="#333" stroke-width="1.3"/><line x1="307" y1="400" x2="320" y2="408" stroke="#333" stroke-width="1.3"/><line x1="307" y1="400" x2="320" y2="392" stroke="#333" stroke-width="1.3"/><circle cx="300" cy="400" r="5" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="261.2" y="376" width="47.599999999999994" height="16" fill="#fff"/><text x="285" y="388" text-anchor="middle" font-size="12" font-style="italic" font-family="Arial, Helvetica, sans-serif">atende</text>
+<polyline points="660,178 660,250 600,250 600,520 550,520" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="667" y1="185" x2="653" y2="185" stroke="#333" stroke-width="1.3"/><line x1="667" y1="191" x2="653" y2="191" stroke="#333" stroke-width="1.3"/>
+<line x1="563" y1="520" x2="550" y2="520" stroke="#333" stroke-width="1.3"/><line x1="563" y1="520" x2="550" y2="512" stroke="#333" stroke-width="1.3"/><line x1="563" y1="520" x2="550" y2="528" stroke="#333" stroke-width="1.3"/><circle cx="570" cy="520" r="5" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="619.7" y="220" width="80.6" height="16" fill="#fff"/><text x="660" y="232" text-anchor="middle" font-size="12" font-style="italic" font-family="Arial, Helvetica, sans-serif">prestado em</text>
+<polyline points="620,420 550,420" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="613" y1="427" x2="613" y2="413" stroke="#333" stroke-width="1.3"/><line x1="607" y1="427" x2="607" y2="413" stroke="#333" stroke-width="1.3"/>
+<line x1="563" y1="420" x2="550" y2="420" stroke="#333" stroke-width="1.3"/><line x1="563" y1="420" x2="550" y2="412" stroke="#333" stroke-width="1.3"/><line x1="563" y1="420" x2="550" y2="428" stroke="#333" stroke-width="1.3"/><circle cx="570" cy="420" r="5" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="561.2" y="396" width="47.599999999999994" height="16" fill="#fff"/><text x="585" y="408" text-anchor="middle" font-size="12" font-style="italic" font-family="Arial, Helvetica, sans-serif">agenda</text>
+<polyline points="135,468 135,560" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="142" y1="475" x2="128" y2="475" stroke="#333" stroke-width="1.3"/><line x1="142" y1="481" x2="128" y2="481" stroke="#333" stroke-width="1.3"/>
+<line x1="135" y1="547" x2="135" y2="560" stroke="#333" stroke-width="1.3"/><line x1="135" y1="547" x2="127" y2="560" stroke="#333" stroke-width="1.3"/><line x1="135" y1="547" x2="143" y2="560" stroke="#333" stroke-width="1.3"/><circle cx="135" cy="540" r="5" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="111.2" y="505" width="47.599999999999994" height="16" fill="#fff"/><text x="135" y="517" text-anchor="middle" font-size="12" font-style="italic" font-family="Arial, Helvetica, sans-serif">cumpre</text>
+<polyline points="435,600 435,660" fill="none" stroke="#333" stroke-width="1.3"/>
+<line x1="442" y1="607" x2="428" y2="607" stroke="#333" stroke-width="1.3"/><line x1="442" y1="613" x2="428" y2="613" stroke="#333" stroke-width="1.3"/>
+<line x1="435" y1="647" x2="435" y2="660" stroke="#333" stroke-width="1.3"/><line x1="435" y1="647" x2="427" y2="660" stroke="#333" stroke-width="1.3"/><line x1="435" y1="647" x2="443" y2="660" stroke="#333" stroke-width="1.3"/><circle cx="435" cy="640" r="5" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="407.9" y="620" width="54.199999999999996" height="16" fill="#fff"/><text x="435" y="632" text-anchor="middle" font-size="12" font-style="italic" font-family="Arial, Helvetica, sans-serif">dispara</text></svg>

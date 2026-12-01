@@ -1,0 +1,38 @@
+flowchart TB
+  subgraph U["Usuários"]
+    direction LR
+    B1["Navegador · painel<br/>(Administrador, Atendente, Profissional)"]
+    B2["Navegador / celular<br/>Cliente final"]
+    CEL["Celular do cliente<br/>(recebe SMS)"]
+  end
+  subgraph DC["Docker Compose (4 contêineres)"]
+    direction TB
+    subgraph FE["frontend · Next.js 16 + React 19 + TypeScript + Tailwind CSS"]
+      direction LR
+      R1["(auth)<br/>/login"]
+      R2["(dashboard)<br/>/agendamentos, /profissionais,<br/>/servicos, /configuracoes"]
+      R3["(booking)<br/>/agendar/[slug]"]
+      LIB["lib/api.ts<br/>fetch + cookie"]
+    end
+    subgraph BE["backend · Flask 3.1 — API REST em /api"]
+      direction LR
+      RES["resources<br/>Flask-RESTful"]
+      AUTH["auth<br/>Flask-Login + RBAC"]
+      SCH["schemas<br/>validação / JSON"]
+      SRV["services<br/>regras de negócio"]
+      MOD["models<br/>SQLAlchemy 2.0"]
+    end
+    JOB["scheduler · flask scheduler<br/>APScheduler, a cada minuto"]
+    DB[("db · PostgreSQL 16")]
+  end
+  TW["API externa · Twilio (SMS)"]
+  B1 --> R1 & R2
+  B2 --> R3
+  R1 & R2 & R3 --> LIB
+  LIB -- "HTTP + JSON, cookie de sessão" --> RES
+  RES --> AUTH & SCH & SRV
+  SRV --> MOD
+  MOD -- "SQL (psycopg2)" --> DB
+  JOB -- "lê agendamentos,<br/>grava notifications" --> DB
+  JOB -- "HTTPS REST" --> TW
+  TW -- "SMS" --> CEL

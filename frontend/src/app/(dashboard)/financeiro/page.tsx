@@ -9,6 +9,7 @@ import Modal from "@/components/ui/Modal";
 import { api, errorMessage } from "@/lib/api";
 import { brl, comparisonPeriod, formatPeriod, growth, parseBrl, periodOf, shift, todayIn, type Period } from "@/lib/dates";
 import type { Expense, ExpenseCategory, FinanceLine, FinanceSummary } from "@/lib/types";
+import { onlyMoney } from "@/lib/input";
 
 const PERIODS: { value: Period; label: string }[] = [
   { value: "dia", label: "Dia" },
@@ -234,7 +235,7 @@ export default function FinanceiroPage() {
               <div>
                 <label htmlFor="amount" className="label">Valor (R$)</label>
                 <input id="amount" inputMode="decimal" className="input" required placeholder="150,00"
-                  value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
+                  value={form.amount} onChange={(e) => setForm({ ...form, amount: onlyMoney(e.target.value) })} />
               </div>
               <div>
                 <label htmlFor="incurred_on" className="label">Data</label>

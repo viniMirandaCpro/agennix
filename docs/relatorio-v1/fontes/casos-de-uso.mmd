@@ -1,0 +1,29 @@
+flowchart LR
+  ADM["«ator»<br/><b>Administrador</b>"]
+  ATD["«ator»<br/><b>Atendente</b>"]
+  PRO["«ator»<br/><b>Profissional</b>"]
+  CLI["«ator»<br/><b>Cliente final</b>"]
+  subgraph S["Sistema Agennix"]
+    direction TB
+    UC1(["UC01 Autenticar-se<br/>(login / logout)"])
+    UC2(["UC02 Consultar agenda<br/>(dia, semana, mês, filtros)"])
+    UC3(["UC03 Gerenciar agendamentos<br/>(criar, editar, concluir, falta, cancelar)"])
+    UC4(["UC04 Cadastrar cliente<br/>no agendamento"])
+    UC5(["UC05 Manter profissionais<br/>e expediente"])
+    UC6(["UC06 Manter serviços"])
+    UC7(["UC07 Manter usuários<br/>e perfis de acesso"])
+    UC8(["UC08 Agendar pelo<br/>link público"])
+    UC9(["UC09 Enviar confirmação<br/>por SMS"])
+    UC10(["UC10 Enviar lembrete<br/>por SMS"])
+  end
+  AGD["«ator»<br/><b>Agendador</b><br/>(tempo)"]
+  TWI["«ator externo»<br/><b>Twilio</b>"]
+  ADM --- UC1 & UC2 & UC3 & UC5 & UC6 & UC7
+  ATD --- UC1 & UC2 & UC3
+  PRO --- UC1 & UC2
+  CLI --- UC8
+  UC4 -. "«extend»" .-> UC3
+  UC8 -. "«include»" .-> UC9
+  AGD --- UC10
+  UC9 --- TWI
+  UC10 --- TWI

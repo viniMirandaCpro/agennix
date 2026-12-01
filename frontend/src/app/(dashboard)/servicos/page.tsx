@@ -7,6 +7,7 @@ import Modal from "@/components/ui/Modal";
 import { api, errorMessage } from "@/lib/api";
 import { brl, parseBrl } from "@/lib/dates";
 import type { Service } from "@/lib/types";
+import { onlyDigits, onlyMoney } from "@/lib/input";
 
 type Form = { id?: number; name: string; duration_minutes: string; price: string; active: boolean };
 const EMPTY: Form = { name: "", duration_minutes: "30", price: "", active: true };
@@ -87,14 +88,14 @@ export default function ServicosPage() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label htmlFor="duration" className="label">Duração (min)</label>
-                <input id="duration" type="number" min={5} step={5} className="input" required
+                <input id="duration" inputMode="numeric" min={5} step={5} className="input" required
                   value={form.duration_minutes}
-                  onChange={(e) => setForm({ ...form, duration_minutes: e.target.value })} />
+                  onChange={(e) => setForm({ ...form, duration_minutes: onlyDigits(e.target.value) })} />
               </div>
               <div>
                 <label htmlFor="price" className="label">Preço (R$)</label>
                 <input id="price" inputMode="decimal" className="input" required placeholder="45,00"
-                  value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} />
+                  value={form.price} onChange={(e) => setForm({ ...form, price: onlyMoney(e.target.value) })} />
               </div>
             </div>
             <label className="flex items-center gap-2 text-sm">
