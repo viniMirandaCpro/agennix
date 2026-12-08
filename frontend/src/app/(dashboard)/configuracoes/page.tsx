@@ -7,7 +7,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useSession } from "@/components/dashboard/session";
 import Modal from "@/components/ui/Modal";
 import { api, errorMessage } from "@/lib/api";
-import type { Professional, Role, User } from "@/lib/types";
+import { onlyDigits } from "@/lib/input";
+import type { Professional, Role, TenantSettings, User } from "@/lib/types";
 
 const ROLES: { value: Role; label: string; hint: string }[] = [
   { value: "administrador", label: "Administrador", hint: "Acesso total, inclusive cadastros e configurações" },
@@ -60,6 +61,26 @@ export default function ConfiguracoesPage() {
   );
   const self = form?.id === me.id;
 
+  const [settings, setSettings] = useState<TenantSettings | null>(null);
+  const [hours, setHours] = useState("");
+  const [settingsError, setSettingsError] = useState("");
+  useEffect(() => {
+    api<TenantSettings>("/tenant")
+      .then((s) => { setSettings(s); setHours(String(s.cancel_min_hours)); })
+      .catch((e) => setSettingsError(errorMessage(e)));
+  }, []);
+
+  async function saveSettings(patch: Partial<TenantSettings>) {
+    setSettingsError("");
+    try {
+      const s = await api<TenantSettings>("/tenant", { method: "PATCH", body: patch });
+      setSettings(s);
+      setHours(String(s.cancel_min_hours));
+    } catch (err) {
+      setSettingsError(errorMessage(err));
+    }
+  }
+
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (!form) return;
@@ -92,6 +113,40 @@ export default function ConfiguracoesPage() {
         <button className="btn-primary" onClick={() => { setError(""); setForm(emptyForm()); }}>
           Novo usuário
         </button>
+      </div>
+
+      <h2 className="text-sm font-semibold text-gray-600">Avisos ao cliente</h2>
+      <div className="card space-y-4 p-4">
+        <p className="text-sm text-gray-600">
+          Confirmação e lembrete sempre saem por e-mail, com o link para o cliente cancelar.
+        </p>
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="font-medium">Enviar também por SMS</p>
+            <p className="text-sm text-gray-500">Cada SMS enviado é cobrado (R$ 0,08).</p>
+          </div>
+          <button
+            className={settings?.sms_enabled ? "btn-primary" : "btn"}
+            disabled={!settings}
+            aria-pressed={settings?.sms_enabled ?? false}
+            onClick={() => saveSettings({ sms_enabled: !settings?.sms_enabled })}
+          >
+            {settings?.sms_enabled ? "SMS ligado" : "SMS desligado"}
+          </button>
+        </div>
+        <form
+          className="flex flex-wrap items-end gap-3"
+          onSubmit={(e) => { e.preventDefault(); saveSettings({ cancel_min_hours: Number(hours) }); }}
+        >
+          <div>
+            <label htmlFor="cancel-hours" className="label">Antecedência mínima para o cliente cancelar (horas)</label>
+            <input id="cancel-hours" className="input w-32" inputMode="numeric" value={hours}
+              onChange={(e) => setHours(onlyDigits(e.target.value))} required />
+            <p className="mt-1 text-xs text-gray-500">0 = o cliente pode cancelar até o horário.</p>
+          </div>
+          <button type="submit" className="btn" disabled={!settings}>Salvar</button>
+        </form>
+        {settingsError && <p role="alert" className="text-sm text-red-600">{settingsError}</p>}
       </div>
 
       <h2 className="text-sm font-semibold text-gray-600">Usuários do painel</h2>

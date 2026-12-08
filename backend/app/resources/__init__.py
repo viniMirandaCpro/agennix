@@ -4,8 +4,9 @@ from app.resources.auth import Login, Logout, Me
 from app.resources.clients import ClientList
 from app.resources.finance import ExpenseItem, ExpenseList, FinanceSummary
 from app.resources.professionals import ProfessionalItem, ProfessionalList
-from app.resources.public_booking import PublicAvailability, PublicBooking, PublicInfo
+from app.resources.public_booking import PublicAvailability, PublicBooking, PublicCancel, PublicInfo
 from app.resources.services import ServiceItem, ServiceList
+from app.resources.tenants import TenantSettings
 from app.resources.users import UserItem, UserList
 
 
@@ -28,3 +29,5 @@ def register_resources(api):
     api.add_resource(PublicInfo, "/public/<string:slug>")
     api.add_resource(PublicAvailability, "/public/<string:slug>/availability")
     api.add_resource(PublicBooking, "/public/<string:slug>/appointments")
+    api.add_resource(PublicCancel, "/cancel/<string:code>")
+    api.add_resource(TenantSettings, "/tenant")

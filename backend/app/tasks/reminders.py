@@ -1,4 +1,4 @@
-"""Job que cria os lembretes da janela e envia os SMS pendentes (Historias 5.3 e 5.12).
+"""Job que cria os lembretes da janela e envia os avisos pendentes, email e SMS (Historias 5.3 e 5.12).
 
 Roda a cada minuto pelo comando `flask scheduler` (app/tasks/__init__.py).
 A antecedencia vem de REMINDER_HOURS_BEFORE.
@@ -9,7 +9,9 @@ from flask import current_app
 from sqlalchemy import and_, exists
 
 from app.extensions import db
-from app.models import Appointment, Client, Notification
+from app.models import Appointment, Client, Notification, Tenant
+from app.services.appointment_service import notification_targets
+from app.services.email_service import email_for, send_email
 from app.services.sms_service import message_for, send_sms
 
 MAX_ATTEMPTS = 3
@@ -29,23 +31,31 @@ def queue_reminders(now):
             Appointment.starts_at <= now + window,
             # quem agendou dentro da janela acabou de agendar: nao precisa de lembrete
             Appointment.created_at <= Appointment.starts_at - window,
-            Client.whatsapp.isnot(None),
             ~has_reminder,
         )
         .all()
     )
     for appt in due:
-        db.session.add(
-            Notification(
-                tenant_id=appt.tenant_id,
-                appointment=appt,
-                type="lembrete",
-                channel="sms",
-                destination=appt.client.whatsapp,
-                scheduled_for=appt.starts_at - window,
+        tenant = db.session.get(Tenant, appt.tenant_id)
+        for channel, destination in notification_targets(tenant, appt.client):
+            db.session.add(
+                Notification(
+                    tenant_id=appt.tenant_id,
+                    appointment=appt,
+                    type="lembrete",
+                    channel=channel,
+                    destination=destination,
+                    scheduled_for=appt.starts_at - window,
+                )
             )
-        )
     db.session.commit()
+
+
+def deliver(n):
+    """Envia pelo canal da notificacao e devolve o id do provedor."""
+    if n.channel == "email":
+        return send_email(n.destination, *email_for(n))
+    return send_sms(n.destination, message_for(n))
 
 
 def send_pending(now):
@@ -65,7 +75,7 @@ def send_pending(now):
         else:
             n.attempts += 1
             try:
-                n.provider_message_id = send_sms(n.destination, message_for(n))
+                n.provider_message_id = deliver(n)
                 n.status, n.sent_at = "enviada", now
             except Exception as e:  # rede, credencial ou recusa do SMSMAIS: tenta no proximo minuto
                 n.error_message = str(e)

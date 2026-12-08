@@ -25,6 +25,7 @@ def public_book(http, professional, service, **overrides):
         "time": "10:00",
         "name": "Maria",
         "whatsapp": "(11) 98765-4321",
+        "email": "maria@teste.dev",
     }
     body.update(overrides)
     return http.post(f"{BASE}/appointments", json=body)

@@ -1,6 +1,6 @@
 "use client";
 
-// Historia 5.12: agendamento rapido pelo cliente, sem login. So nome e celular;
+// Historia 5.12: agendamento rapido pelo cliente, sem login. Nome, celular e e-mail;
 // so mostra horarios livres (expediente - agendamentos - passado).
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -45,6 +45,7 @@ export default function BookingFlow() {
   const [picked, setPicked] = useState("");
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [booked, setBooked] = useState<Booked | null>(null);
@@ -77,7 +78,7 @@ export default function BookingFlow() {
     setError("");
     setSaving(true);
     try {
-      const body = { service_id: serviceId, professional_id: professionalId, date, time, name, whatsapp };
+      const body = { service_id: serviceId, professional_id: professionalId, date, time, name, whatsapp, email };
       setBooked(await api<Booked>(`/public/${slug}/appointments`, { method: "POST", body }));
     } catch (err) {
       setError(errorMessage(err));
@@ -100,6 +101,9 @@ export default function BookingFlow() {
         </p>
         <p className="text-sm text-gray-500">
           {booked.service} com {booked.professional} · {brl(booked.price)}
+        </p>
+        <p className="text-sm text-gray-500">
+          Enviamos a confirmação para o seu e-mail, com um link para cancelar se precisar.
         </p>
         <button className="btn" onClick={() => { setBooked(null); setPicked(""); loadSlots(); }}>
           Fazer outro agendamento
@@ -167,6 +171,11 @@ export default function BookingFlow() {
               <label htmlFor="whatsapp" className="label">Celular</label>
               <input id="whatsapp" className="input" required inputMode="tel" autoComplete="tel"
                 placeholder="11 911112222" value={whatsapp} onChange={(e) => setWhatsapp(onlyPhone(e.target.value))} />
+            </div>
+            <div>
+              <label htmlFor="email" className="label">E-mail</label>
+              <input id="email" type="email" className="input" required autoComplete="email"
+                placeholder="voce@email.com" value={email} onChange={(e) => setEmail(e.target.value.trim())} />
             </div>
             <button type="submit" className="btn-primary w-full" disabled={saving}>
               {saving ? "Agendando..." : `Confirmar ${time}`}

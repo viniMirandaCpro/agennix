@@ -3,9 +3,12 @@
 Choque de horario: checado aqui para dar mensagem amigavel; a garantia e a
 constraint EXCLUDE do banco (docs/modelagem.md 4.2).
 """
+import secrets
 from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+from email_validator import EmailNotValidError, validate_email
+from flask import current_app
 from flask_restful import abort
 from sqlalchemy.exc import IntegrityError
 
@@ -33,18 +36,51 @@ def load_refs(tenant_id, professional_id, service_id):
     return professional, service
 
 
-def find_or_create_client(tenant_id, name, whatsapp):
+def normalize_email(raw):
+    try:
+        return validate_email(str(raw or "").strip(), check_deliverability=False).normalized
+    except EmailNotValidError:
+        abort(400, message="E-mail inválido")
+
+
+def find_or_create_client(tenant_id, name, whatsapp, email=None):
     if not isinstance(name, str) or not name.strip():
         abort(400, message="Informe o nome do cliente")
     name = name.strip()
     if len(name) > 120:
         abort(400, message="Nome muito longo (máximo 120 caracteres)")
     number = normalize_whatsapp(whatsapp)
+    email = normalize_email(email) if email else None
     client = Client.query.filter_by(tenant_id=tenant_id, whatsapp=number).first()
     if client is None:
-        client = Client(tenant_id=tenant_id, name=name, whatsapp=number)
+        client = Client(tenant_id=tenant_id, name=name, whatsapp=number, email=email)
         db.session.add(client)
+    elif email:  # o email mais recente e o que recebe os avisos
+        client.email = email
     return client
+
+
+def cancel_url(appt):
+    return f"{current_app.config['FRONTEND_URL']}/c/{appt.cancel_code}"
+
+
+def cancel_by_client(appt, tenant):
+    """Cancelamento pelo link do cliente. Ja cancelado: nao faz nada (idempotente)."""
+    if appt.status == "cancelado":
+        return appt
+    now = datetime.now(timezone.utc)
+    if appt.status not in ("pendente", "confirmado") or appt.starts_at <= now:
+        abort(409, message="Este agendamento não pode mais ser cancelado.")
+    if appt.starts_at - now < timedelta(hours=tenant.cancel_min_hours):
+        abort(
+            409,
+            message=f"Cancelamento só até {tenant.cancel_min_hours}h antes do horário. "
+            "Fale com o estabelecimento.",
+        )
+    appt.status, appt.cancelled_at = "cancelado", now
+    appt.cancellation_reason = "Cancelado pelo cliente"
+    _commit()
+    return appt
 
 
 def has_conflict(tenant_id, professional_id, starts_at, ends_at, exclude_id=None, client_id=None):
@@ -76,6 +112,16 @@ def _commit():
         raise
 
 
+def notification_targets(tenant, client):
+    """Canais de aviso do cliente: email sempre que ha email; SMS so se o admin ligou."""
+    targets = []
+    if client.email:
+        targets.append(("email", client.email))
+    if tenant.sms_enabled and client.whatsapp:
+        targets.append(("sms", client.whatsapp))
+    return targets
+
+
 def create_appointment(tenant, *, professional, service, client, starts_at, source, notes=None, user=None):
     ends_at = starts_at + timedelta(minutes=service.duration_minutes)
     if has_conflict(tenant.id, professional.id, starts_at, ends_at):
@@ -93,19 +139,21 @@ def create_appointment(tenant, *, professional, service, client, starts_at, sour
         source=source,
         notes=notes,
         created_by_user_id=user.id if user else None,
+        cancel_code=secrets.token_urlsafe(6),  # ponytail: sem retry em colisao (UNIQUE barra; 48 bits)
     )
     db.session.add(appt)
     if source == "publico":  # 5.12: confirmacao automatica; o job envia em ate 1 minuto
-        db.session.add(
-            Notification(
-                tenant_id=tenant.id,
-                appointment=appt,
-                type="confirmacao",
-                channel="sms",
-                destination=client.whatsapp,
-                scheduled_for=datetime.now(timezone.utc),
+        for channel, destination in notification_targets(tenant, client):
+            db.session.add(
+                Notification(
+                    tenant_id=tenant.id,
+                    appointment=appt,
+                    type="confirmacao",
+                    channel=channel,
+                    destination=destination,
+                    scheduled_for=datetime.now(timezone.utc),
+                )
             )
-        )
     _commit()
     return appt
 
